@@ -1,0 +1,21 @@
+Create multi-branch pipeline
+	- definition : define and execute seperate pipelines for each branch with Jenkinsfile
+	- name : my-multi-branch-pipeline
+	- type: multibranch pipeline
+	- branch sources : Add Git
+	- project repository : https://github.com/olordabidewithme/m8-create-jenkins-multibranch-pipeline.git
+	- credentials : git-credentials
+	- discover branches : filter by name (with regular expression)
+		- * < -- all the branches
+	- build configuration
+		- mode : by Jenkinsfile
+		- script path : Jenkinsfile
+	- switch branch to "jenkins-jobs"
+		- stage "test" should be run across all stages
+			- echo "Executing pipeline for branch $BRANCH_NAME"
+		- stage "build" should be run on branch main only
+			- when { expression { BRANCH_NAME == "master"} }
+		- stage "deploy" should be run across all stages
+			- when { expression { BRANCH_NAME == "master"} }
+	- scan multibranch pipeline now
+		- build all related branches
