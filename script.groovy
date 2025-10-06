@@ -3,6 +3,10 @@ def buildJar() {
     sh 'mvn package'
 }
 
+def testApp() {
+    echo 'testing the application...'
+}
+
 def buildImage() {
     echo "building the docker image..."
     withCredentials([usernamePassword(credentialsId: 'docker-hub-repo', passwordVariable: 'PASS', usernameVariable: 'USER')]) {
