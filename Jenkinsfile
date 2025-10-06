@@ -6,54 +6,40 @@ pipeline {
         maven 'maven-3.9.2'
     }
     stages {
-        stage("init") {
-            steps {
-                script {
-                    gv = load "script.groovy"
-                }
-            }
-        }
         stage("test") {
             steps {
                 script {
-                    gv.testApp()
-
+			echo "Testing the application...."
+			echo "Executing pipeline for branch $BRANCH_NAME"
                 }
             }
         }
 
 
-        stage("build jar") {
+        stage("build") {
+	    when {
+		expression {
+			BRANCH_NAME == "main"
+		}
+	    }
             steps {
+		
                 script {
-		    when {
-			expression {
-				$BRANCH_NAME == "main"
-			}
-		    }
-                    gv.buildJar()
+			echo "Building the application...."
 
-                }
-            }
-        }
-
-        stage("build image") {
-            steps {
-                script {
-                    gv.buildImage()
                 }
             }
         }
 
         stage("deploy") {
+	    when {
+		expression {
+			BRANCH_NAME == "main"
+		}
+            }
             steps {
                 script {
-		    when {
-			expression {
-				$BRANCH_NAME == "main"
-			}
-		    }
-                    gv.deployApp()
+			echo "Deploying the application...."    
                 }
             }
         }               
