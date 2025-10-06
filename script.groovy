@@ -4,6 +4,7 @@ def buildJar() {
 }
 
 def testApp() {
+    echo "executing pipeline for branch $BRANCH_NAME"
     echo 'testing the application...'
 }
 

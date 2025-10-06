@@ -26,6 +26,11 @@ pipeline {
         stage("build jar") {
             steps {
                 script {
+		    when {
+			expression {
+				$BRANCH_NAME == "main"
+			}
+		    }
                     gv.buildJar()
 
                 }
@@ -43,6 +48,11 @@ pipeline {
         stage("deploy") {
             steps {
                 script {
+		    when {
+			expression {
+				$BRANCH_NAME == "main"
+			}
+		    }
                     gv.deployApp()
                 }
             }
