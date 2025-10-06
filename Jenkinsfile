@@ -6,15 +6,6 @@ pipeline {
         maven 'maven-3.9.2'
     }
     stages {
-        stage("test") {
-            steps {
-                script {
-			echo "Testing the application...."
-			echo "Executing pipeline for branch $BRANCH_NAME"
-                }
-            }
-        }
-
 
         stage("build") {
 	    when {
@@ -30,6 +21,15 @@ pipeline {
                 }
             }
         }
+        stage("test") {
+            steps {
+                script {
+			echo "Testing the application...."
+			echo "Executing pipeline for branch $BRANCH_NAME"
+                }
+            }
+        }
+
 
         stage("deploy") {
 	    when {
