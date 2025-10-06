@@ -1,12 +1,12 @@
 Create multi-branch pipeline
 	- definition : define and execute seperate pipelines for each branch with Jenkinsfile
-	- name : my-multi-branch-pipeline
+	- name : java-maven-multi-branch-build
 	- type: multibranch pipeline
-	- branch sources : Add Git
+	- branch sources : GitHub
 	- project repository : https://github.com/olordabidewithme/m8-create-jenkins-multibranch-pipeline.git
 	- credentials : git-credentials
-	- discover branches : filter by name (with regular expression)
-		- * < -- all the branches
+	- discover branches 
+		- Strategy : All branches
 	- build configuration
 		- mode : by Jenkinsfile
 		- script path : Jenkinsfile
